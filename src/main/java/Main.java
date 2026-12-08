@@ -1,12 +1,14 @@
 import zero.ui.Label;
-import zero.App;
+import zero.GameApp;
 
-public class Main extends App {
-    @Override public void settings() { padding(20); }
+public class Main extends GameApp {
+    @Override public void settings() {
+        size(500,500);
+        title("Get the Dinner");
+        }
 
     public void setup() {
-        var greeting = new Label("Hello, world!");
-        show(greeting);
+        
     }
     public static void main(String[] args) { launch(args); }
 }
