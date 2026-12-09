@@ -10,5 +10,6 @@ public class Main extends GameApp {
     public void setup() {
         
     }
+    
     public static void main(String[] args) { launch(args); }
 }
