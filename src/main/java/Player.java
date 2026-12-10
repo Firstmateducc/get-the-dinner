@@ -5,8 +5,8 @@ public class Player {
     private final ImageRegion sprite;
     private final int speed = 100;
     private final int jump = 50;
-    private final int height = 50;
-    private final int width = 50;
+    private final int width = 51;
+    private final int height = 42;
 
     private double x = 220;
     private double y = 100;
