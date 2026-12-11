@@ -17,7 +17,7 @@ public class PlayerInput {
 
     public int vertical(){
         int direction = 0;
-        if(game.keyDown(Key.UP) || game.keyDown(Key.W) || game.keyDown(Key.SPACE)) direction++;
+        if(game.keyDown(Key.UP) || game.keyDown(Key.W)) direction++;
         return direction;
     }
 }

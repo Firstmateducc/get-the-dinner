@@ -8,6 +8,7 @@ public class Main extends GameApp {
     private Player player;
     private PlayerInput input;
     private double hVelocity;
+    private double vVelocity;
     
 
     @Override public void settings() {
@@ -20,17 +21,20 @@ public class Main extends GameApp {
         playerSprite = imageRegion(playerImg, 0, 0, 34, 28);
         player = new Player(playerSprite);
 
+        input = new PlayerInput(this);
+
     }
 
     @Override public void update(double seconds){
         int horizontal = input.horizontal();
         int vertical = input.vertical();
 
-        double maxSpeed = 4;
+        double maxSpeed = 16;
         double moveAccel = 18;
         double moveDeccel = 8;
-        double jumpPower = 5;
-        double gravity = 3;
+        double jumpPower = 300;
+        double gravity = 9.8;
+        double maxFall = 20;
 
         if(horizontal != 0){
             hVelocity += horizontal * moveAccel * seconds;
@@ -42,7 +46,18 @@ public class Main extends GameApp {
                 hVelocity = Math.min(0, hVelocity + moveDeccel * seconds);
             }
         }
-        player.update(hVelocity, seconds, width());
+        
+        if(vertical == 1){
+            vVelocity = -jumpPower * seconds;
+        }else{
+            if(player.touchingTop()){
+                vVelocity = 0;
+            }
+            vVelocity += gravity * seconds;
+            vVelocity = Math.min(maxFall, vVelocity);
+        }
+
+        player.update(hVelocity, vVelocity,  seconds, width(), height());
     }
 
     @Override public void draw(){

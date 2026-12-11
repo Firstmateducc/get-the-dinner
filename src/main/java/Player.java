@@ -3,10 +3,11 @@ import zero.ImageRegion;
 
 public class Player {
     private final ImageRegion sprite;
-    private final int speed = 100;
+    private final int speed = 200;
     private final int jump = 50;
     private final int width = 51;
     private final int height = 42;
+    private final int padding = 5;
 
     private double x = 220;
     private double y = 100;
@@ -18,8 +19,13 @@ public class Player {
     public void update(double horizontal, double vertical, double seconds, double canvasWidth, double canvasHeight){
         x += horizontal * speed * seconds;
         y += vertical * jump * seconds;
-        x = Math.max(5, Math.min(x, canvasWidth - sprite.width()));
-        y = Math.max(5, Math.min(y, canvasHeight - sprite.height()));
+        x = Math.max(padding, Math.min(x, canvasWidth - width - padding));
+        y = Math.max(padding, Math.min(y, canvasHeight - height - padding));
+    }
+
+    public boolean touchingTop(){
+        if(y <= padding) return true;
+        else return false;
     }
 
     public void draw(GameApp game){
