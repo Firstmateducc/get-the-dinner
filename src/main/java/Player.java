@@ -28,6 +28,10 @@ public class Player {
         else return false;
     }
 
+    public boolean touches(double otherX, double otherY, double otherWidth, double otherHeight){
+        return x + otherWidth >= otherX && x <= otherX + otherWidth && y + otherHeight >= otherY && y <= otherY + otherHeight;
+    }
+
     public void draw(GameApp game){
         game.image(sprite, x, y, width, height);
     }

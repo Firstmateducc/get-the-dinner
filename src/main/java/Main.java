@@ -32,7 +32,7 @@ public class Main extends GameApp {
         double maxSpeed = 16;
         double moveAccel = 18;
         double moveDeccel = 8;
-        double jumpPower = 300;
+        double jumpPower = 400;
         double gravity = 9.8;
         double maxFall = 20;
 
