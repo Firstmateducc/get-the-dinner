@@ -5,10 +5,14 @@ import zero.Color;
 
 public class Main extends GameApp {
     private ImageRegion playerSprite;
+    private ImageRegion bananaSprite;
     private Player player;
     private PlayerInput input;
     private double hVelocity;
     private double vVelocity;
+    private Banana[] bananas;
+
+    private int score;
     
 
     @Override public void settings() {
@@ -18,10 +22,17 @@ public class Main extends GameApp {
 
     public void setup() {
         var playerImg = loadImage("monkey.png");
+        var bananaImg = loadImage("banana.png");
         playerSprite = imageRegion(playerImg, 0, 0, 34, 28);
+        bananaSprite = imageRegion(bananaImg, 0, 0, 27, 17);
         player = new Player(playerSprite);
-
         input = new PlayerInput(this);
+        bananas = new Banana[]{
+            new Banana(bananaSprite, 200, 200),
+            new Banana(bananaSprite, 100, 100)
+        };
+
+        
 
     }
 
@@ -63,6 +74,7 @@ public class Main extends GameApp {
     @Override public void draw(){
         background(Color.rgb(0, 126, 0));
         player.draw(this);
+        for(Banana banana : bananas){banana.draw(this);}
     }
 
     public static void main(String[] args) { launch(args); }

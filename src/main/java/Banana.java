@@ -4,8 +4,8 @@ import zero.ImageRegion;
 public class Banana {
     private final Double x;
     private final double y;
-    private final int width = 27;
-    private final int height = 17;
+    private final int width = 43;
+    private final int height = 27;
     private final ImageRegion sprite;
 
     public Banana(ImageRegion sprite, double x, double y){

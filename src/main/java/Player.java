@@ -10,7 +10,7 @@ public class Player {
     private final int padding = 5;
 
     private double x = 220;
-    private double y = 100;
+    private double y = 400;
     
     public Player(ImageRegion sprite){
         this.sprite = sprite;
