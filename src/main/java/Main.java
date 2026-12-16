@@ -1,3 +1,4 @@
+import java.util.concurrent.ThreadLocalRandom;
 import zero.ui.Label;
 import zero.GameApp;
 import zero.ImageRegion;
@@ -11,8 +12,8 @@ public class Main extends GameApp {
     private double hVelocity;
     private double vVelocity;
     private Banana[] bananas;
-
-    private int score;
+    private ScoreDisplay score;
+    private int points;
     
 
     @Override public void settings() {
@@ -31,8 +32,9 @@ public class Main extends GameApp {
             new Banana(bananaSprite, 200, 200),
             new Banana(bananaSprite, 100, 100)
         };
-
-        
+        score = new ScoreDisplay();
+        score.setCaption("Score");
+        controls(score.view());
 
     }
 
@@ -40,6 +42,7 @@ public class Main extends GameApp {
         int horizontal = input.horizontal();
         int vertical = input.vertical();
 
+        //movement parameters
         double maxSpeed = 16;
         double moveAccel = 18;
         double moveDeccel = 8;
@@ -47,7 +50,7 @@ public class Main extends GameApp {
         double gravity = 9.8;
         double maxFall = 20;
 
-        if(horizontal != 0){
+        if(horizontal != 0){ // horizontal movement
             hVelocity += horizontal * moveAccel * seconds;
             hVelocity = Math.max(-maxSpeed, Math.min(maxSpeed, horizontal));
         }else{
@@ -57,8 +60,7 @@ public class Main extends GameApp {
                 hVelocity = Math.min(0, hVelocity + moveDeccel * seconds);
             }
         }
-        
-        if(vertical == 1){
+        if(vertical == 1){ // vertical movement
             vVelocity = -jumpPower * seconds;
         }else{
             if(player.touchingTop()){
@@ -67,8 +69,18 @@ public class Main extends GameApp {
             vVelocity += gravity * seconds;
             vVelocity = Math.min(maxFall, vVelocity);
         }
-
         player.update(hVelocity, vVelocity,  seconds, width(), height());
+
+        for(Banana banana : bananas){
+            if(banana.touches(player)){
+                points++;
+                score.setScore(points);
+                int spawnX = ThreadLocalRandom.current().nextInt(5, (int) width() - 5 - banana.getWidth());
+                int spawnY = ThreadLocalRandom.current().nextInt(5, (int) height() - 100 - banana.getHeight());
+                banana.move(spawnX, spawnY);
+            }
+        }
+
     }
 
     @Override public void draw(){
