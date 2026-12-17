@@ -29,8 +29,9 @@ public class Main extends GameApp {
         player = new Player(playerSprite);
         input = new PlayerInput(this);
         bananas = new Banana[]{
-            new Banana(bananaSprite, 200, 200),
-            new Banana(bananaSprite, 100, 100)
+            new Banana(bananaSprite, ThreadLocalRandom.current().nextInt(5, (int) width() - 48), ThreadLocalRandom.current().nextInt(5, (int) height() - 127)),
+            new Banana(bananaSprite, ThreadLocalRandom.current().nextInt(5, (int) width() - 48), ThreadLocalRandom.current().nextInt(5, (int) height() - 127)),
+            new Banana(bananaSprite, ThreadLocalRandom.current().nextInt(5, (int) width() - 48), ThreadLocalRandom.current().nextInt(5, (int) height() - 127))
         };
         score = new ScoreDisplay();
         score.setCaption("Score");
