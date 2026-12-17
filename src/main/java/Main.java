@@ -14,6 +14,7 @@ public class Main extends GameApp {
     private Banana[] bananas;
     private ScoreDisplay score;
     private int points;
+    private double timer = 0;
     
 
     @Override public void settings() {
@@ -40,6 +41,7 @@ public class Main extends GameApp {
     }
 
     @Override public void update(double seconds){
+        timer += seconds;
         int horizontal = input.horizontal();
         int vertical = input.vertical();
 
@@ -47,8 +49,8 @@ public class Main extends GameApp {
         double maxSpeed = 16;
         double moveAccel = 18;
         double moveDeccel = 8;
-        double jumpPower = 400;
-        double gravity = 9.8;
+        double jumpPower = 8;
+        double gravity = 13;
         double maxFall = 20;
 
         if(horizontal != 0){ // horizontal movement
@@ -61,8 +63,9 @@ public class Main extends GameApp {
                 hVelocity = Math.min(0, hVelocity + moveDeccel * seconds);
             }
         }
-        if(vertical == 1){ // vertical movement
-            vVelocity = -jumpPower * seconds;
+        if(vertical == 1 && timer >= 0.3){ // vertical movement
+            vVelocity = -jumpPower;
+            timer = 0;
         }else{
             if(player.touchingTop()){
                 vVelocity = 0;
